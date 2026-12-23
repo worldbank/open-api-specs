@@ -26,6 +26,24 @@ Public API for searching Data360 and retrieving data and metadata. No authentica
 | GET | `/data360/indicators` | List of indicator IDs |
 | POST | `/data360/metadata` | Metadata based on provided filters |
 | POST | `/data360/searchv2` | Search Data360 |
+| GET, POST | `/data360/portal/v1/data` | Indicator data based on provided filters |
+| GET, POST | `/data360/portal/v1/dimensions` | Disaggregations for a given indicator |
+| GET | `/data360/portal/v1/hierarchy` | Hierarchy |
+| GET | `/data360/portal/v1/metadata` | Dataset or indicator metadata |
+| POST | `/data360/portal/v1/search` | Search Data360 |
+| POST | `/data360/portal/v1/public_data360_search` | Public search, with filters and pagination |
+| POST | `/data360/portal/v1/suggester` | Suggestions based on partial input |
+| POST | `/data360/portal/v1/you_might_also_like` | Entities similar to a given entity |
+| POST | `/data360/portal/v1/get_entities_by_id` | Entities by ID, with specified fields |
+| POST | `/data360/portal/v1/entity_count` | Number of entities by topic, with optional country filtering |
+| POST | `/data360/portal/v1/entities_by_economy_topic_tag` | Entities by economy, topic, and tags, with pagination |
+| POST | `/data360/portal/v1/list_topics` | Unique topics, with optional type filtering |
+| POST | `/data360/portal/v1/economy_analytics` | Economy analytics entities, with connected entities |
+| POST | `/data360/portal/v1/economy_factsheets` | Economy factsheets, with pagination |
+
+Still to document: the meaning and accepted values of the request body fields of the `/data360/portal/v1` endpoints, and the content of most of their responses.
+
+Left out because they returned errors on `https://data360api.worldbank.org` (checked 23 December 2026): `/data360/portal/v1/temporaldata` (`404 Not Found`) and `/data360/portal/v1/benchmark` (`417`).
 
 ### FINDI API (draft)
 

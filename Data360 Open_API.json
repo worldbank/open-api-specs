@@ -42,111 +42,156 @@
       "get": {
         "summary": "Data based on provided filters",
         "description": "Retrieves dataset or indicators data based on a range of query filters.",
+        "operationId": "getData",
         "tags": [
           "Data"
         ],
         "parameters": [
-          { "$ref": "#/components/parameters/databaseIdQuery" },
-          { "$ref": "#/components/parameters/indicatorQuery" },
-          { "$ref": "#/components/parameters/refAreaQuery" },
-          { "$ref": "#/components/parameters/sexQuery" },
-          { "$ref": "#/components/parameters/ageQuery" },
-          { "$ref": "#/components/parameters/urbanisationQuery" },
-          { "$ref": "#/components/parameters/compBreakdown1Query" },
-          { "$ref": "#/components/parameters/compBreakdown2Query" },
-          { "$ref": "#/components/parameters/compBreakdown3Query" },
-          { "$ref": "#/components/parameters/timePeriodQuery" },
-          { "$ref": "#/components/parameters/freqQuery" },
-          { "$ref": "#/components/parameters/unitMeasureQuery" },
-          { "$ref": "#/components/parameters/unitTypeQuery" },
-          { "$ref": "#/components/parameters/unitMultQuery" },
-          { "$ref": "#/components/parameters/timePeriodFromQuery" },
-          { "$ref": "#/components/parameters/timePeriodToQuery" },
-          { "$ref": "#/components/parameters/skipQuery" }
+          {
+            "$ref": "#/components/parameters/databaseIdQuery"
+          },
+          {
+            "$ref": "#/components/parameters/indicatorQuery"
+          },
+          {
+            "$ref": "#/components/parameters/refAreaQuery"
+          },
+          {
+            "$ref": "#/components/parameters/sexQuery"
+          },
+          {
+            "$ref": "#/components/parameters/ageQuery"
+          },
+          {
+            "$ref": "#/components/parameters/urbanisationQuery"
+          },
+          {
+            "$ref": "#/components/parameters/compBreakdown1Query"
+          },
+          {
+            "$ref": "#/components/parameters/compBreakdown2Query"
+          },
+          {
+            "$ref": "#/components/parameters/compBreakdown3Query"
+          },
+          {
+            "$ref": "#/components/parameters/timePeriodQuery"
+          },
+          {
+            "$ref": "#/components/parameters/freqQuery"
+          },
+          {
+            "$ref": "#/components/parameters/unitMeasureQuery"
+          },
+          {
+            "$ref": "#/components/parameters/unitTypeQuery"
+          },
+          {
+            "$ref": "#/components/parameters/unitMultQuery"
+          },
+          {
+            "$ref": "#/components/parameters/timePeriodFromQuery"
+          },
+          {
+            "$ref": "#/components/parameters/timePeriodToQuery"
+          },
+          {
+            "$ref": "#/components/parameters/skipQuery"
+          },
+          {
+            "$ref": "#/components/parameters/evCriteriaQuery"
+          },
+          {
+            "$ref": "#/components/parameters/segmentQuery"
+          },
+          {
+            "$ref": "#/components/parameters/aggregationmethodQuery"
+          }
         ],
         "responses": {
           "200": {
-        "description": "Success. Returns the total count of matching records along with an array of data objects.",
-        "content": {
-          "application/json": {
-            "schema": {
-              "$ref": "#/components/schemas/DataResponse"
-            },
-            "examples": {
-              "sample": {
-                "summary": "Sample response",
-                "value": {
-                  "count": 7204,
-                  "value": [
-                    {
-                      "OBS_VALUE": "38.7168",
-                      "TIME_FORMAT": "P1Y",
-                      "UNIT_MULT": 0,
-                      "COMMENT_OBS": null,
-                      "OBS_STATUS": "A",
-                      "OBS_CONF": "PU",
-                      "AGG_METHOD": "_Z",
-                      "DECIMALS": "2",
-                      "COMMENT_TS": "Primary completion rate, female (% of relevant age group)",
-                      "DATA_SOURCE": "WB_WDI",
-                      "LATEST_DATA": false,
-                      "DATABASE_ID": "WB_WDI",
-                      "INDICATOR": "WB_WDI_SE_PRM_CMPT_FE_ZS",
-                      "REF_AREA": "ARB",
-                      "SEX": "F",
-                      "AGE": "_T",
-                      "URBANISATION": "_T",
-                      "COMP_BREAKDOWN_1": "_Z",
-                      "COMP_BREAKDOWN_2": "_Z",
-                      "COMP_BREAKDOWN_3": "_Z",
-                      "TIME_PERIOD": "1970",
-                      "FREQ": "A",
-                      "UNIT_MEASURE": "PT",
-                      "UNIT_TYPE": null
-                    },
-                    {
-                      "OBS_VALUE": "41.1682",
-                      "TIME_FORMAT": "P1Y",
-                      "UNIT_MULT": 0,
-                      "COMMENT_OBS": null,
-                      "OBS_STATUS": "A",
-                      "OBS_CONF": "PU",
-                      "AGG_METHOD": "_Z",
-                      "DECIMALS": "2",
-                      "COMMENT_TS": "Primary completion rate, female (% of relevant age group)",
-                      "DATA_SOURCE": "WB_WDI",
-                      "LATEST_DATA": false,
-                      "DATABASE_ID": "WB_WDI",
-                      "INDICATOR": "WB_WDI_SE_PRM_CMPT_FE_ZS",
-                      "REF_AREA": "EAR",
-                      "SEX": "F",
-                      "AGE": "_T",
-                      "URBANISATION": "_T",
-                      "COMP_BREAKDOWN_1": "_Z",
-                      "COMP_BREAKDOWN_2": "_Z",
-                      "COMP_BREAKDOWN_3": "_Z",
-                      "TIME_PERIOD": "1970",
-                      "FREQ": "A",
-                      "UNIT_MEASURE": "PT",
-                      "UNIT_TYPE": null
+            "description": "Success. Returns the total count of matching records along with an array of data objects.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataResponse"
+                },
+                "examples": {
+                  "sample": {
+                    "summary": "Total population of Angola, 2023-2024",
+                    "description": "Response to `GET /data360/data?DATABASE_ID=WB_WDI&INDICATOR=WB_WDI_SP_POP_TOTL&REF_AREA=AGO&timePeriodFrom=2023&timePeriodTo=2024`.",
+                    "value": {
+                      "count": 2,
+                      "value": [
+                        {
+                          "OBS_VALUE": "36749906",
+                          "TIME_FORMAT": "P1Y",
+                          "UNIT_MULT": 0,
+                          "COMMENT_OBS": null,
+                          "OBS_STATUS": "A",
+                          "OBS_CONF": "PU",
+                          "AGG_METHOD": "_Z",
+                          "DECIMALS": "2",
+                          "COMMENT_TS": null,
+                          "DATA_SOURCE": null,
+                          "LATEST_DATA": false,
+                          "DATABASE_ID": "WB_WDI",
+                          "INDICATOR": "WB_WDI_SP_POP_TOTL",
+                          "REF_AREA": "AGO",
+                          "SEX": "_T",
+                          "AGE": "_T",
+                          "URBANISATION": "_T",
+                          "COMP_BREAKDOWN_1": "_Z",
+                          "COMP_BREAKDOWN_2": "_Z",
+                          "COMP_BREAKDOWN_3": "_Z",
+                          "TIME_PERIOD": "2023",
+                          "FREQ": "A",
+                          "UNIT_MEASURE": "PS",
+                          "UNIT_TYPE": null
+                        },
+                        {
+                          "OBS_VALUE": "37885849",
+                          "TIME_FORMAT": "P1Y",
+                          "UNIT_MULT": 0,
+                          "COMMENT_OBS": null,
+                          "OBS_STATUS": "A",
+                          "OBS_CONF": "PU",
+                          "AGG_METHOD": "_Z",
+                          "DECIMALS": "2",
+                          "COMMENT_TS": null,
+                          "DATA_SOURCE": null,
+                          "LATEST_DATA": false,
+                          "DATABASE_ID": "WB_WDI",
+                          "INDICATOR": "WB_WDI_SP_POP_TOTL",
+                          "REF_AREA": "AGO",
+                          "SEX": "_T",
+                          "AGE": "_T",
+                          "URBANISATION": "_T",
+                          "COMP_BREAKDOWN_1": "_Z",
+                          "COMP_BREAKDOWN_2": "_Z",
+                          "COMP_BREAKDOWN_3": "_Z",
+                          "TIME_PERIOD": "2024",
+                          "FREQ": "A",
+                          "UNIT_MEASURE": "PS",
+                          "UNIT_TYPE": null
+                        }
+                      ]
                     }
-                  ]
+                  }
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "string"
                 }
               }
             }
-          },
-          "text/plain": {
-            "schema": {
-              "type": "string"
-            }
-          },
-          "text/json": {
-            "schema": {
-              "type": "string"
-            }
           }
-        }
-      }
         }
       }
     },
@@ -154,12 +199,17 @@
       "get": {
         "summary": "Disaggregations for a given indicator",
         "description": "Returns all possible disaggregations for a specific indicator.",
+        "operationId": "getDisaggregation",
         "tags": [
           "Other"
         ],
         "parameters": [
-          { "$ref": "#/components/parameters/datasetIdQueryDisag" },
-          { "$ref": "#/components/parameters/indicatorQueryDisag" }
+          {
+            "$ref": "#/components/parameters/datasetIdQueryDisag"
+          },
+          {
+            "$ref": "#/components/parameters/indicatorQueryDisag"
+          }
         ],
         "responses": {
           "200": {
@@ -172,11 +222,14 @@
       "get": {
         "summary": "List of indicator IDs",
         "description": "Retrieves a list of indicators available in a given dataset.",
+        "operationId": "getIndicators",
         "tags": [
           "Data"
         ],
         "parameters": [
-          { "$ref": "#/components/parameters/datasetIdQuery" }
+          {
+            "$ref": "#/components/parameters/datasetIdQuery"
+          }
         ],
         "responses": {
           "200": {
@@ -189,6 +242,7 @@
       "post": {
         "summary": "Metadata based on provided filters",
         "description": "Retrieves metadata based on a range of query filters.",
+        "operationId": "queryMetadata",
         "tags": [
           "Metadata"
         ],
@@ -244,6 +298,7 @@
       "post": {
         "summary": "Search function",
         "description": "Performs a search of Data360 based on the search parameters.",
+        "operationId": "searchV2",
         "tags": [
           "Search"
         ],
@@ -276,7 +331,7 @@
                     "top": 20,
                     "skip": 0
                   }
-                  }
+                }
               }
             }
           }
@@ -284,6 +339,911 @@
         "responses": {
           "200": {
             "description": "Success"
+          }
+        }
+      }
+    },
+    "/data360/portal/v1/data": {
+      "get": {
+        "tags": [
+          "Data"
+        ],
+        "summary": "Data based on provided filters",
+        "description": "Retrieves dataset or indicators data based on a range of query filters.",
+        "operationId": "getPortalData",
+        "parameters": [
+          {
+            "name": "database_id",
+            "in": "query",
+            "description": "Unique identifier for the database.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "indicator_id",
+            "in": "query",
+            "description": "Indicator ID.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "timePeriodFrom",
+            "in": "query",
+            "description": "Start of the time period range.",
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "timePeriodTo",
+            "in": "query",
+            "description": "End of the time period range.",
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "isLatestData",
+            "in": "query",
+            "description": "Flag indicating whether to retrieve the latest data.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "filters",
+            "in": "query",
+            "description": "Additional dimension filters, as a URL-encoded JSON array of `Filter` objects, for example `[{\"filterColumn\":\"REF_AREA\",\"filterValue\":\"AGO\"}]`.",
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success. Returns the indicators data of records matching the query.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortalDataResponse"
+                },
+                "examples": {
+                  "latest": {
+                    "summary": "Latest total population of Angola",
+                    "description": "Response to `GET /data360/portal/v1/data?database_id=WB_WDI&indicator_id=WB_WDI_SP_POP_TOTL&isLatestData=true&filters=[{\"filterColumn\":\"REF_AREA\",\"filterValue\":\"AGO\"}]` (with `filters` URL-encoded).",
+                    "value": [
+                      {
+                        "AGE": "_T",
+                        "AGG_METHOD": "_Z",
+                        "COMP_BREAKDOWN_1": "_Z",
+                        "COMP_BREAKDOWN_2": "_Z",
+                        "COMP_BREAKDOWN_3": "_Z",
+                        "DATABASE_ID": "WB_WDI",
+                        "DECIMALS": "2",
+                        "FREQ": "A",
+                        "INDICATOR": "WB_WDI_SP_POP_TOTL",
+                        "OBS_CONF": "PU",
+                        "OBS_STATUS": "A",
+                        "REF_AREA": "AGO",
+                        "SEX": "_T",
+                        "UNIT_MEASURE": "PS",
+                        "UNIT_MULT": 0,
+                        "UNIT_TYPE": null,
+                        "URBANISATION": "_T",
+                        "range": "latest",
+                        "data": {
+                          "xAxis": [
+                            "2025"
+                          ],
+                          "yAxis": [
+                            "39040039"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "timeRange": {
+                    "summary": "Total population of Angola, 2020-2024",
+                    "description": "Response to `GET /data360/portal/v1/data?database_id=WB_WDI&indicator_id=WB_WDI_SP_POP_TOTL&isLatestData=false&timePeriodFrom=2020&timePeriodTo=2024&filters=[{\"filterColumn\":\"REF_AREA\",\"filterValue\":\"AGO\"}]` (with `filters` URL-encoded).",
+                    "value": [
+                      {
+                        "AGE": "_T",
+                        "AGG_METHOD": "_Z",
+                        "COMP_BREAKDOWN_1": "_Z",
+                        "COMP_BREAKDOWN_2": "_Z",
+                        "COMP_BREAKDOWN_3": "_Z",
+                        "DATABASE_ID": "WB_WDI",
+                        "DECIMALS": "2",
+                        "FREQ": "A",
+                        "INDICATOR": "WB_WDI_SP_POP_TOTL",
+                        "OBS_CONF": "PU",
+                        "OBS_STATUS": "A",
+                        "REF_AREA": "AGO",
+                        "SEX": "_T",
+                        "UNIT_MEASURE": "PS",
+                        "UNIT_MULT": 0,
+                        "UNIT_TYPE": null,
+                        "URBANISATION": "_T",
+                        "range": "2020 - 2024",
+                        "data": {
+                          "xAxis": [
+                            "2020",
+                            "2021",
+                            "2022",
+                            "2023",
+                            "2024"
+                          ],
+                          "yAxis": [
+                            "33451132",
+                            "34532429",
+                            "35635029",
+                            "36749906",
+                            "37885849"
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Data"
+        ],
+        "summary": "Data based on provided filters",
+        "description": "Retrieves dataset or indicators data based on a range of query filters. Takes the filters in the request body.",
+        "operationId": "queryPortalData",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DataPortalRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DataPortalRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/DataPortalRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success. Returns the indicators data of records matching the query.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortalDataResponse"
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data360/portal/v1/dimensions": {
+      "get": {
+        "tags": [
+          "Other"
+        ],
+        "summary": "Disaggregations for a given indicator",
+        "description": "Returns all possible disaggregations for a specific indicator.",
+        "operationId": "getPortalDimensions",
+        "parameters": [
+          {
+            "name": "database_id",
+            "in": "query",
+            "description": "Unique identifier for the database.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "indicator_id",
+            "in": "query",
+            "description": "Indicator ID.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "timePeriodFrom",
+            "in": "query",
+            "description": "Start of the time period range.",
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "timePeriodTo",
+            "in": "query",
+            "description": "End of the time period range.",
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "isLatestData",
+            "in": "query",
+            "description": "Flag indicating whether to retrieve the latest data.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "filters",
+            "in": "query",
+            "description": "Additional dimension filters, as a URL-encoded JSON array of `Filter` objects, for example `[{\"filterColumn\":\"REF_AREA\",\"filterValue\":\"AGO\"}]`.",
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "locale",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Other"
+        ],
+        "summary": "Disaggregations for a given indicator",
+        "description": "Returns all possible disaggregations for a specific indicator. Takes the filters in the request body.",
+        "operationId": "getDimensions",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DimensionDataDetails"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DimensionDataDetails"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/DimensionDataDetails"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/data360/portal/v1/hierarchy": {
+      "get": {
+        "tags": [
+          "Other"
+        ],
+        "summary": "Retrieve hierarchy",
+        "operationId": "getHierarchy",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "site",
+                "report",
+                "topic",
+                "country"
+              ]
+            },
+            "description": "Hierarchy type: 'site', 'report', 'topic', or 'country'."
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier of the hierarchy. Requests without an `id` return a 400 error.",
+            "required": true
+          },
+          {
+            "name": "site",
+            "in": "query",
+            "description": "Site identifier, for example `data360`. Required when `type` is `topic`.",
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/data360/portal/v1/metadata": {
+      "get": {
+        "tags": [
+          "Metadata"
+        ],
+        "summary": "Retrieve dataset or indicator metadata",
+        "description": "Returns the metadata JSON document for a dataset or an indicator.\n\n- For dataset metadata, set `type` to `dataset` and `id` to the dataset identifier.\n- For indicator metadata, set `type` to `indicator` and `id` to the indicator identifier.",
+        "operationId": "getMetadata",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "description": "Metadata type: 'dataset' or 'indicator'.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "dataset",
+                "indicator"
+              ]
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "description": "Dataset or indicator identifier, depending on `type`.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "locale",
+            "in": "query",
+            "description": "Locale for the metadata.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/data360/portal/v1/search": {
+      "post": {
+        "tags": [
+          "Search"
+        ],
+        "summary": "Search Data360",
+        "operationId": "searchData360",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VectorSearchV2Request"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VectorSearchV2Request"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/VectorSearchV2Request"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/VectorSearchResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VectorSearchResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VectorSearchResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data360/portal/v1/public_data360_search": {
+      "post": {
+        "tags": [
+          "Search"
+        ],
+        "summary": "Perform a public search for data360 with various filters and pagination.",
+        "operationId": "searchPublicData360",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublicData360SearchRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublicData360SearchRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublicData360SearchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/VectorSearchResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VectorSearchResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VectorSearchResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data360/portal/v1/suggester": {
+      "post": {
+        "tags": [
+          "Search"
+        ],
+        "summary": "Retrieve suggestions based on partial input.",
+        "operationId": "getSuggestions",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SuggesterRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SuggesterRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SuggesterRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/VectorSearchWithResultResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VectorSearchWithResultResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VectorSearchWithResultResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data360/portal/v1/you_might_also_like": {
+      "post": {
+        "tags": [
+          "Search"
+        ],
+        "summary": "Retrieve entities similar to a given entity.",
+        "operationId": "getSimilarEntities",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/YouMightAlsoLikeRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/YouMightAlsoLikeRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/YouMightAlsoLikeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/VectorSearchResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VectorSearchResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VectorSearchResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data360/portal/v1/get_entities_by_id": {
+      "post": {
+        "tags": [
+          "Search"
+        ],
+        "summary": "Retrieves entities by their ID with specified fields.",
+        "operationId": "getEntitiesById",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GetEntitiesByIdRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GetEntitiesByIdRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/GetEntitiesByIdRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/data360/portal/v1/entity_count": {
+      "post": {
+        "tags": [
+          "Search"
+        ],
+        "summary": "Count entities by topic with optional country filtering.",
+        "operationId": "getEntityCount",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TopicEntityCountRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TopicEntityCountRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/TopicEntityCountRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntityCountResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntityCountResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntityCountResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data360/portal/v1/entities_by_economy_topic_tag": {
+      "post": {
+        "tags": [
+          "Search"
+        ],
+        "summary": "Retrieve entities by economy, topic, and tags with pagination.",
+        "operationId": "getEntitiesByEconomyTopicTag",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GetEntitiesByCountryTopicTagRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GetEntitiesByCountryTopicTagRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/GetEntitiesByCountryTopicTagRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/VectorSearchWithoutFacetsResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VectorSearchWithoutFacetsResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VectorSearchWithoutFacetsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data360/portal/v1/list_topics": {
+      "post": {
+        "tags": [
+          "Search"
+        ],
+        "summary": "List unique topics with optional type filtering.",
+        "operationId": "listTopics",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListTopicsRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListTopicsRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListTopicsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListTopicsResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListTopicsResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListTopicsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data360/portal/v1/economy_analytics": {
+      "post": {
+        "tags": [
+          "Search"
+        ],
+        "summary": "Retrieve economy analytics entities with connected entities.",
+        "operationId": "getEconomyAnalytics",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EconomyAnalyticsRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EconomyAnalyticsRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/EconomyAnalyticsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntityResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntityResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntityResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data360/portal/v1/economy_factsheets": {
+      "post": {
+        "tags": [
+          "Search"
+        ],
+        "summary": "Retrieve economy factsheets with pagination.",
+        "operationId": "getEconomyFactsheets",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EconomyFactsheetsRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EconomyFactsheetsRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/EconomyFactsheetsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/VectorSearchResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VectorSearchResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VectorSearchResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -418,7 +1378,7 @@
       "compBreakdown2Query": {
         "name": "COMP_BREAKDOWN_2",
         "in": "query",
-        "description": "Indicator specific dimensionn.",
+        "description": "Indicator specific dimension.",
         "required": false,
         "schema": {
           "type": "string"
@@ -428,7 +1388,7 @@
       "compBreakdown3Query": {
         "name": "COMP_BREAKDOWN_3",
         "in": "query",
-        "description": "Indicator specific dimensionn.",
+        "description": "Indicator specific dimension.",
         "required": false,
         "schema": {
           "type": "string"
@@ -697,6 +1657,36 @@
           "type": "string"
         },
         "example": "click"
+      },
+      "evCriteriaQuery": {
+        "name": "EV_CRITERIA",
+        "in": "query",
+        "description": "Evaluation criteria filter. Use it only with datasets that have this dimension: for other datasets, such as WDI, the request returns an error.",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "example": ""
+      },
+      "segmentQuery": {
+        "name": "SEGMENT",
+        "in": "query",
+        "description": "Segment filter. Use it only with datasets that have this dimension: for other datasets, such as WDI, the request returns an error.",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "example": ""
+      },
+      "aggregationmethodQuery": {
+        "name": "AGG_METHOD",
+        "in": "query",
+        "description": "Aggregation method filter (e.g. `_Z` for not applicable).",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "example": ""
       }
     },
     "schemas": {
@@ -817,73 +1807,854 @@
         "additionalProperties": false
       },
       "DataResponse": {
-  "type": "object",
-  "properties": {
-    "count": {
-      "type": "integer",
-      "description": "Total number of matching records."
-    },
-    "value": {
-      "type": "array",
-      "description": "Array of data records.",
-      "items": {
         "type": "object",
         "properties": {
-          "OBS_VALUE": {
-            "type": "string",
-            "description": "Observation value."
-          },
-          "TIME_FORMAT": {
-            "type": "string",
-            "description": "Time format, e.g., period (P1Y)."
-          },
-          "UNIT_MULT": {
+          "count": {
             "type": "integer",
-            "description": "Multiplier for the unit."
+            "description": "Total number of matching records."
           },
-          "COMMENT_OBS": {
-            "type": ["string", "null"],
-            "description": "Comment for the observation."
+          "value": {
+            "type": "array",
+            "description": "Array of data records.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "OBS_VALUE": {
+                  "type": "string",
+                  "description": "Observation value."
+                },
+                "TIME_FORMAT": {
+                  "type": "string",
+                  "description": "Time format, e.g., period (P1Y)."
+                },
+                "UNIT_MULT": {
+                  "type": "integer",
+                  "description": "Multiplier for the unit."
+                },
+                "COMMENT_OBS": {
+                  "type": "string",
+                  "description": "Comment for the observation.",
+                  "nullable": true
+                },
+                "OBS_STATUS": {
+                  "type": "string",
+                  "description": "Observation status."
+                },
+                "OBS_CONF": {
+                  "type": "string",
+                  "description": "Observation confidence."
+                },
+                "AGG_METHOD": {
+                  "type": "string",
+                  "description": "Aggregation method."
+                },
+                "DECIMALS": {
+                  "type": "string",
+                  "description": "Number of decimal places."
+                },
+                "COMMENT_TS": {
+                  "type": "string",
+                  "nullable": true,
+                  "description": "Comment on the timeseries."
+                },
+                "DATA_SOURCE": {
+                  "type": "string",
+                  "nullable": true,
+                  "description": "Identifier for the data source."
+                },
+                "LATEST_DATA": {
+                  "type": "boolean",
+                  "description": "Indicates if the data is the latest available."
+                },
+                "SEGMENT": {
+                  "type": "string",
+                  "nullable": true,
+                  "description": "Segment (if applicable)."
+                },
+                "EV_CRITERIA": {
+                  "type": "string",
+                  "nullable": true,
+                  "description": "Evaluation criteria (if applicable)."
+                },
+                "DATABASE_ID": {
+                  "type": "string",
+                  "description": "Identifier for the database."
+                },
+                "INDICATOR": {
+                  "type": "string",
+                  "description": "Identifier for the indicator."
+                },
+                "REF_AREA": {
+                  "type": "string",
+                  "description": "Reference area (e.g., country or region code)."
+                },
+                "SEX": {
+                  "type": "string",
+                  "nullable": true,
+                  "description": "Sex of the subject."
+                },
+                "AGE": {
+                  "type": "string",
+                  "nullable": true,
+                  "description": "Age group."
+                },
+                "URBANISATION": {
+                  "type": "string",
+                  "nullable": true,
+                  "description": "Indicator of urbanisation."
+                },
+                "COMP_BREAKDOWN_1": {
+                  "type": "string",
+                  "nullable": true,
+                  "description": "Composite breakdown dimension 1."
+                },
+                "COMP_BREAKDOWN_2": {
+                  "type": "string",
+                  "nullable": true,
+                  "description": "Composite breakdown dimension 2."
+                },
+                "COMP_BREAKDOWN_3": {
+                  "type": "string",
+                  "nullable": true,
+                  "description": "Composite breakdown dimension 3."
+                },
+                "TIME_PERIOD": {
+                  "type": "string",
+                  "description": "Time period of the observation."
+                },
+                "FREQ": {
+                  "type": "string",
+                  "description": "Frequency of the data."
+                },
+                "UNIT_MEASURE": {
+                  "type": "string",
+                  "description": "Unit of measure."
+                },
+                "UNIT_TYPE": {
+                  "type": "string",
+                  "description": "Type of unit (if applicable).",
+                  "nullable": true
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "EconomyFactsheetsRequest": {
+        "required": [
+          "data_classification",
+          "site"
+        ],
+        "type": "object",
+        "properties": {
+          "site": {
+            "minLength": 1,
+            "type": "string"
           },
-          "OBS_STATUS": {
+          "data_classification": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "economy_codes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "topic_id": {
             "type": "string",
-            "description": "Observation status."
+            "nullable": true
           },
-          "OBS_CONF": {
+          "items_per_page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "skip": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Request model for retrieving economy factsheets with pagination."
+      },
+      "VectorSearchResponse": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "facets": {
+            "nullable": true
+          },
+          "results": {
+            "type": "array",
+            "items": {},
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Response model for vector search results."
+      },
+      "EconomyAnalyticsRequest": {
+        "required": [
+          "data_classification",
+          "site"
+        ],
+        "type": "object",
+        "properties": {
+          "site": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "data_classification": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "parent_id": {
             "type": "string",
-            "description": "Observation confidence."
+            "nullable": true
           },
-          "AGG_METHOD": {
+          "topic_id": {
             "type": "string",
-            "description": "Aggregation method."
+            "nullable": true
           },
-          "DECIMALS": {
+          "economy_codes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "child_items_per_page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "child_skip": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Request model for retrieving economy analytics entities with connected entities."
+      },
+      "EntityResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Response model for a single entity retrieval."
+      },
+      "ListTopicsRequest": {
+        "required": [
+          "data_classification",
+          "site"
+        ],
+        "type": "object",
+        "properties": {
+          "site": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "data_classification": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "types": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "topic_id": {
             "type": "string",
-            "description": "Number of decimal places."
-          },
-          "COMMENT_TS": {
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Request model for listing unique topics."
+      },
+      "ListTopicsResponse": {
+        "type": "object",
+        "properties": {
+          "topics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TopicModel"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Response model for listing unique topics."
+      },
+      "TopicModel": {
+        "type": "object",
+        "properties": {
+          "id": {
             "type": "string",
-            "description": "Comment on the timeseries."
+            "nullable": true
           },
-          "DATA_SOURCE": {
+          "name": {
             "type": "string",
-            "description": "Identifier for the data source."
+            "nullable": true
           },
-          "LATEST_DATA": {
-            "type": "boolean",
-            "description": "Indicates if the data is the latest available."
-          },
-          "DATABASE_ID": {
+          "vocabulary": {
             "type": "string",
-            "description": "Identifier for the database."
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetEntitiesByCountryTopicTagRequest": {
+        "required": [
+          "data_classification",
+          "site",
+          "types"
+        ],
+        "type": "object",
+        "properties": {
+          "site": {
+            "minLength": 1,
+            "type": "string"
           },
-          "INDICATOR": {
+          "data_classification": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "types": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "economy_codes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "topic_id": {
             "type": "string",
-            "description": "Identifier for the indicator."
+            "nullable": true
+          },
+          "tag_group_to_ids": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            },
+            "nullable": true
+          },
+          "items_per_page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "skip": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Request model for retrieving entities by country, topic, and tags with pagination."
+      },
+      "VectorSearchWithoutFacetsResponse": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {},
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "TopicEntityCountRequest": {
+        "required": [
+          "data_classification",
+          "site"
+        ],
+        "type": "object",
+        "properties": {
+          "site": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "data_classification": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "types": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "topic_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "economy_codes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "dataset_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "include_topic_counts": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Request model for counting entities by topic."
+      },
+      "EntityCountResponse": {
+        "type": "object",
+        "properties": {
+          "total_count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "topics_count": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetEntitiesByIdRequest": {
+        "required": [
+          "data_classification",
+          "entity_ids",
+          "fields",
+          "site"
+        ],
+        "type": "object",
+        "properties": {
+          "site": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "data_classification": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "entity_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Request model for retrieving a single entity by its ID."
+      },
+      "YouMightAlsoLikeRequest": {
+        "required": [
+          "data_classification",
+          "site"
+        ],
+        "type": "object",
+        "properties": {
+          "site": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "data_classification": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "entity_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "types": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "items_per_page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "skip": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Request model for 'You Might Also Like' entities."
+      },
+      "SuggesterRequest": {
+        "required": [
+          "partial_string",
+          "site"
+        ],
+        "type": "object",
+        "properties": {
+          "site": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "data_classification": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "partial_string": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "types": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "num_entities": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "VectorSearchWithResultResponse": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {},
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PublicData360SearchRequest": {
+        "type": "object",
+        "properties": {
+          "query_string": {
+            "type": "string",
+            "nullable": true
+          },
+          "types": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "dimensions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "database_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "economy_codes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "source_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "generic_filter": {
+            "type": "string",
+            "nullable": true
+          },
+          "items_per_page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "skip": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "orderby": {
+            "type": "string",
+            "nullable": true
+          },
+          "exclude": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Request model for public search of data360 with various filters and pagination."
+      },
+      "VectorSearchV2Request": {
+        "required": [
+          "data_classification",
+          "site"
+        ],
+        "type": "object",
+        "properties": {
+          "site": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "data_classification": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "query_string": {
+            "type": "string",
+            "nullable": true
+          },
+          "types": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "dimensions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "database_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "economy_codes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "topic_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "vocabulary_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "source_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "items_per_page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "skip": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "orderby": {
+            "type": "string",
+            "nullable": true
+          },
+          "sub_type": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Request model for vector search with various filters and pagination."
+      },
+      "DimensionDataDetails": {
+        "type": "object",
+        "properties": {
+          "database_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "indicator_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "top": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "skip": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "format": {
+            "type": "string",
+            "nullable": true
+          },
+          "timePeriodFrom": {
+            "type": "string",
+            "nullable": true
+          },
+          "timePeriodTo": {
+            "type": "string",
+            "nullable": true
+          },
+          "isLatestData": {
+            "type": "boolean"
+          },
+          "filters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Filter"
+            },
+            "nullable": true
+          },
+          "locale": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Filter": {
+        "type": "object",
+        "properties": {
+          "filterColumn": {
+            "type": "string",
+            "nullable": true
+          },
+          "filterValue": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PortalDataResponse": {
+        "type": "array",
+        "description": "Indicator data, returned as an array with one series per combination of dimension values.",
+        "items": {
+          "$ref": "#/components/schemas/PortalDataSeries"
+        }
+      },
+      "DataPortalRequest": {
+        "type": "object",
+        "properties": {
+          "database_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "indicator_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "timePeriodFrom": {
+            "type": "string",
+            "nullable": true
+          },
+          "timePeriodTo": {
+            "type": "string",
+            "nullable": true
+          },
+          "isLatestData": {
+            "type": "boolean"
+          },
+          "filters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Filter"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PortalDataSeries": {
+        "type": "object",
+        "description": "A data series: its dimension values, its attributes, and its observations. The set of dimension properties depends on the dataset; the properties listed here are those of World Development Indicators (WDI) series.",
+        "properties": {
+          "FREQ": {
+            "type": "string",
+            "description": "Frequency of the data."
           },
           "REF_AREA": {
             "type": "string",
             "description": "Reference area (e.g., country or region code)."
+          },
+          "INDICATOR": {
+            "type": "string",
+            "description": "Identifier for the indicator."
           },
           "SEX": {
             "type": "string",
@@ -909,30 +2680,65 @@
             "type": "string",
             "description": "Composite breakdown dimension 3."
           },
-          "TIME_PERIOD": {
-            "type": "string",
-            "description": "Time period of the observation."
-          },
-          "FREQ": {
-            "type": "string",
-            "description": "Frequency of the data."
-          },
           "UNIT_MEASURE": {
             "type": "string",
             "description": "Unit of measure."
           },
+          "DATABASE_ID": {
+            "type": "string",
+            "description": "Identifier for the database."
+          },
+          "AGG_METHOD": {
+            "type": "string",
+            "description": "Aggregation method."
+          },
+          "DECIMALS": {
+            "type": "string",
+            "description": "Number of decimal places."
+          },
+          "OBS_STATUS": {
+            "type": "string",
+            "description": "Observation status."
+          },
+          "OBS_CONF": {
+            "type": "string",
+            "description": "Observation confidence."
+          },
+          "UNIT_MULT": {
+            "type": "integer",
+            "description": "Multiplier for the unit."
+          },
           "UNIT_TYPE": {
-            "type": ["string", "null"],
-            "description": "Type of unit (if applicable)."
+            "type": "string",
+            "description": "Type of unit (if applicable).",
+            "nullable": true
+          },
+          "range": {
+            "type": "string",
+            "description": "Time range covered by the series: `latest` when `isLatestData` is `true`, otherwise the first and last time periods, e.g. `2020 - 2024`."
+          },
+          "data": {
+            "type": "object",
+            "description": "Observations of the series.",
+            "properties": {
+              "xAxis": {
+                "type": "array",
+                "description": "Time periods of the observations.",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "yAxis": {
+                "type": "array",
+                "description": "Observation values, in the same order as `xAxis`.",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
           }
-        },
-        "additionalProperties": false
+        }
       }
-    }
-  },
-  "additionalProperties": false
-}
-
     }
   }
 }
